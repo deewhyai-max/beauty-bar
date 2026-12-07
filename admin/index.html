@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<title>Salon Studio · Beauty Bar Admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../index.html">Beauty <i>Bar</i></a>
+  <div class="bar-right">
+    <span class="who" id="who" hidden></span>
+    <button class="btn ghost sm" id="signout" type="button" hidden>Sign out</button>
+  </div>
+</header>
+
+<main class="shell">
+
+  <!-- Not connected yet -->
+  <section class="card narrow" id="setup" hidden>
+    <span class="eyebrow">Setup</span>
+    <h1>Finish connecting the studio</h1>
+    <p class="sub">The admin page is installed but it is not connected to the salon’s private workspace yet. Three short steps and it is live:</p>
+    <ol class="steps">
+      <li>Open the salon project at <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a>.</li>
+      <li>Open <strong>SQL Editor</strong>, paste <code>supabase/schema.sql</code> from this project and run it.</li>
+      <li>Open <strong>Project Settings → API</strong> and put the Project URL and the public key into <code>site-config.js</code>.</li>
+    </ol>
+    <p class="sub">Then add your login under <strong>Authentication → Users → Add user</strong>, and turn off public sign-ups under <strong>Authentication → Providers → Email</strong>. Reload this page to sign in.</p>
+    <a class="btn ghost" href="../index.html">Back to the site</a>
+  </section>
+
+  <!-- Sign in -->
+  <section class="card narrow auth" id="login" hidden>
+    <span class="eyebrow">Private</span>
+    <h1>Salon sign in</h1>
+    <p class="sub">Booking requests and portfolio projects are private to the salon. Sign in with your salon account.</p>
+    <p class="alert" id="login-error" role="alert" hidden></p>
+    <form id="login-form" novalidate>
+      <label class="field">
+        <span>Email</span>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn primary" type="submit" id="login-btn">Sign in</button>
+    </form>
+  </section>
+
+  <!-- Studio -->
+  <section id="board" hidden>
+    <nav class="tabs" aria-label="Studio sections">
+      <button class="tab is-on" type="button" data-tab="bookings" aria-pressed="true">Booking requests</button>
+      <button class="tab" type="button" data-tab="work" aria-pressed="false">Portfolio</button>
+    </nav>
+
+    <!-- Bookings -->
+    <div class="view" id="view-bookings">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Booking requests</span>
+          <h1>Your appointment book</h1>
+          <p class="sub" id="board-sub">Every request sent from the website lands here.</p>
+        </div>
+        <button class="btn ghost sm" id="refresh" type="button">Refresh</button>
+      </div>
+
+      <p class="alert" id="board-error" role="alert" hidden></p>
+      <div class="stats" id="stats"></div>
+
+      <div class="toolbar">
+        <label for="filter">Show</label>
+        <select id="filter">
+          <option value="all">All requests</option>
+          <option value="new">New</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <span class="count" id="count"></span>
+      </div>
+
+      <ul class="list" id="list"></ul>
+      <p class="empty" id="empty" hidden>No requests to show.</p>
+    </div>
+
+    <!-- Portfolio -->
+    <div class="view" id="view-work" hidden>
+      <div class="head">
+        <div>
+          <span class="eyebrow">Portfolio</span>
+          <h1>Your work</h1>
+          <p class="sub">Group photos into projects. Give each project a title, an optional story and up to ten photos, with a caption on any photo you like. Published projects appear on the website automatically.</p>
+        </div>
+        <button class="btn primary flush" id="new-project" type="button">New project</button>
+      </div>
+
+      <p class="alert" id="work-error" role="alert" hidden></p>
+      <ul class="projects" id="projects"></ul>
+      <p class="empty" id="work-empty" hidden>No projects yet. Create your first one and it can be live on the site in a minute.</p>
+
+      <!-- Project editor -->
+      <form class="card editor" id="editor" hidden novalidate>
+        <div class="editor-head">
+          <h2 id="editor-title">New project</h2>
+          <button class="btn ghost sm" type="button" id="editor-cancel">Cancel</button>
+        </div>
+
+        <p class="alert" id="editor-error" role="alert" hidden></p>
+
+        <label class="field">
+          <span>Project title</span>
+          <input id="p-title" maxlength="120" placeholder="e.g. Lived-in blonde" autocomplete="off">
+        </label>
+
+        <label class="field">
+          <span>Description or caption <em>(optional)</em></span>
+          <textarea id="p-desc" rows="3" maxlength="1200" placeholder="What you did, the look, the colour used, anything you want clients to know."></textarea>
+        </label>
+
+        <div class="field">
+          <span>Photos</span>
+          <p class="hint">Add one photo or up to ten. Captions and before/after labels are optional.</p>
+          <label class="drop" id="drop">
+            <input id="p-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple>
+            <b>Choose photos</b>
+            <small>or drop them here · JPG, PNG or WebP · 10 MB each</small>
+          </label>
+        </div>
+
+        <ul class="shots" id="shots"></ul>
+        <p class="hint" id="shot-count"></p>
+
+        <p class="hint">Saving keeps a project as a draft. Publish it when it is ready and it shows on the website straight away.</p>
+
+        <div class="editor-actions">
+          <button class="btn primary flush" type="submit" id="p-save">Save draft</button>
+          <button class="btn ghost" type="button" id="p-publish">Save and publish</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<script src="../site-config.js"></script>
+<script src="admin.js"></script>
+<script src="portfolio.js"></script>
+</body>
+</html>
