@@ -1,0 +1,12 @@
+# Local development
+server.log
+server.pid
+.DS_Store
+Thumbs.db
+
+# Browser check screenshots (not part of the live site)
+checks/
+
+# Dependencies / build output
+node_modules/
+dist/
