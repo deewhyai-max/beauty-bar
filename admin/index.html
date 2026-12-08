@@ -4,8 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="color-scheme" content="dark">
-<title>Salon Studio · Beauty Bar Admin</title>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F2EC">
+<title>Salon Studio &middot; Beauty Bar Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237A1C24'/%3E%3Cpath d='M11 8.5h6a3.4 3.4 0 011.9 6.2A3.8 3.8 0 0117.6 23.5H11v-15z' fill='none' stroke='%23F6F2EC' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
@@ -13,6 +18,7 @@
   <a class="brand" href="../index.html">Beauty <i>Bar</i></a>
   <div class="bar-right">
     <span class="who" id="who" hidden></span>
+    <a class="btn ghost sm" href="../index.html">View site</a>
     <button class="btn ghost sm" id="signout" type="button" hidden>Sign out</button>
   </div>
 </header>
@@ -23,21 +29,21 @@
   <section class="card narrow" id="setup" hidden>
     <span class="eyebrow">Setup</span>
     <h1>Finish connecting the studio</h1>
-    <p class="sub">The admin page is installed but it is not connected to the salon’s private workspace yet. Three short steps and it is live:</p>
+    <p class="sub">The admin portal is installed but not connected to the salon&rsquo;s workspace yet. Three short steps and it is live:</p>
     <ol class="steps">
-      <li>Open the salon project at <a href="https://supabase.com/dashboard" target="_blank" rel="noopener">supabase.com/dashboard</a>.</li>
-      <li>Open <strong>SQL Editor</strong>, paste <code>supabase/schema.sql</code> from this project and run it.</li>
-      <li>Open <strong>Project Settings → API</strong> and put the Project URL and the public key into <code>site-config.js</code>.</li>
+      <li>Open your Supabase project dashboard.</li>
+      <li>Run <code>supabase/schema.sql</code> from this project in the SQL Editor (creates tables and the <code>work-photos</code> storage bucket).</li>
+      <li>Add your Project URL and public publishable key in <code>site-config.js</code> (or via environment variables).</li>
     </ol>
-    <p class="sub">Then add your login under <strong>Authentication → Users → Add user</strong>, and turn off public sign-ups under <strong>Authentication → Providers → Email</strong>. Reload this page to sign in.</p>
+    <p class="sub">Then add your staff login under email authentication, add that user to <code>public.staff</code>, disable public sign-ups, and reload this page to sign in.</p>
     <a class="btn ghost" href="../index.html">Back to the site</a>
   </section>
 
   <!-- Sign in -->
   <section class="card narrow auth" id="login" hidden>
-    <span class="eyebrow">Private</span>
+    <span class="eyebrow">Staff Only</span>
     <h1>Salon sign in</h1>
-    <p class="sub">Booking requests and portfolio projects are private to the salon. Sign in with your salon account.</p>
+    <p class="sub">Booking requests and portfolio works are private to Beauty Bar by Haley Russell. Sign in with your authorized salon account.</p>
     <p class="alert" id="login-error" role="alert" hidden></p>
     <form id="login-form" novalidate>
       <label class="field">
@@ -56,7 +62,7 @@
   <section id="board" hidden>
     <nav class="tabs" aria-label="Studio sections">
       <button class="tab is-on" type="button" data-tab="bookings" aria-pressed="true">Booking requests</button>
-      <button class="tab" type="button" data-tab="work" aria-pressed="false">Portfolio</button>
+      <button class="tab" type="button" data-tab="work" aria-pressed="false">Upload Works (Portfolio)</button>
     </nav>
 
     <!-- Bookings -->
@@ -89,64 +95,138 @@
       <p class="empty" id="empty" hidden>No requests to show.</p>
     </div>
 
-    <!-- Portfolio -->
+    <!-- Portfolio / Works Uploader (1 to 10 slides per work, Instagram-style) -->
     <div class="view" id="view-work" hidden>
       <div class="head">
         <div>
-          <span class="eyebrow">Portfolio</span>
-          <h1>Your work</h1>
-          <p class="sub">Group photos into projects. Give each project a title, an optional story and up to ten photos, with a caption on any photo you like. Published projects appear on the website automatically.</p>
+          <span class="eyebrow">Portfolio &middot; Works Gallery</span>
+          <h1>Your works</h1>
+          <p class="sub">Upload Instagram-style multi-slide works directly to the main website. Add a title, service category, caption, and anywhere from <strong>1 to 10 photos</strong> per work. Save 2, 5, or all 10 slides&mdash;every saved photo appears automatically once published, and you can edit any work later to add more slides.</p>
         </div>
-        <button class="btn primary flush" id="new-project" type="button">New project</button>
+        <button class="btn primary flush" id="new-project" type="button">+ New work</button>
       </div>
 
       <p class="alert" id="work-error" role="alert" hidden></p>
+      <p class="success-banner" id="work-success" role="status" hidden></p>
       <ul class="projects" id="projects"></ul>
-      <p class="empty" id="work-empty" hidden>No projects yet. Create your first one and it can be live on the site in a minute.</p>
+      <p class="empty" id="work-empty" hidden>No works uploaded yet. Click &ldquo;+ New work&rdquo; to upload 1&ndash;10 slides and publish straight to the main website.</p>
 
-      <!-- Project editor -->
+      <!-- Work editor -->
       <form class="card editor" id="editor" hidden novalidate>
         <div class="editor-head">
-          <h2 id="editor-title">New project</h2>
-          <button class="btn ghost sm" type="button" id="editor-cancel">Cancel</button>
+          <h2 id="editor-title">New work</h2>
+          <div class="editor-head-actions">
+            <button class="btn ghost sm" type="button" id="p-preview">Preview slides</button>
+            <button class="btn ghost sm" type="button" id="editor-cancel">Cancel</button>
+          </div>
         </div>
 
         <p class="alert" id="editor-error" role="alert" hidden></p>
 
-        <label class="field">
-          <span>Project title</span>
-          <input id="p-title" maxlength="120" placeholder="e.g. Lived-in blonde" autocomplete="off">
-        </label>
+        <div class="editor-row">
+          <label class="field">
+            <span>Work title</span>
+            <input id="p-title" maxlength="120" placeholder="e.g. Lived-in Dimensional Blonde" autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span>Service category <em>(optional)</em></span>
+            <select id="p-category">
+              <option value="">General / Choose service</option>
+              <option>All Over Color</option>
+              <option>Full Babylight</option>
+              <option>Partial Balayage</option>
+              <option>Custom Color</option>
+              <option>Color Correction</option>
+              <option>Bridal Updo</option>
+              <option>Event Styling</option>
+              <option>Women’s Haircut</option>
+              <option>Base Color</option>
+              <option>Bleach Retouch</option>
+              <option>Bleach Wash</option>
+              <option>Blowdry And Style</option>
+              <option>Bridal Trial</option>
+              <option>Coloring Technique</option>
+              <option>Face Framing Highlights</option>
+              <option>Full Highlight</option>
+              <option>Hair Color</option>
+              <option>Makeup Application</option>
+              <option>Makeup Tutorial</option>
+              <option>Men’s Haircut</option>
+              <option>Mens Color</option>
+              <option>Beard Trim</option>
+              <option>Kids Cut</option>
+              <option>Olaplex Moisture Mask</option>
+              <option>Moisture Mask Treatment</option>
+              <option>Partial Highlight</option>
+              <option>Partial Lowlight</option>
+              <option>Permanent Color</option>
+              <option>Root Retouch</option>
+              <option>Shampoo Style</option>
+              <option>Touch Up</option>
+              <option>Updo / Style</option>
+            </select>
+          </label>
+        </div>
 
         <label class="field">
-          <span>Description or caption <em>(optional)</em></span>
-          <textarea id="p-desc" rows="3" maxlength="1200" placeholder="What you did, the look, the colour used, anything you want clients to know."></textarea>
+          <span>Main caption <em>(optional)</em></span>
+          <textarea id="p-desc" rows="3" maxlength="1200" placeholder="Write the caption for this work — formula notes, starting point, lift time, or styling details."></textarea>
         </label>
 
         <div class="field">
-          <span>Photos</span>
-          <p class="hint">Add one photo or up to ten. Captions and before/after labels are optional.</p>
+          <span>Slides (1 to 10 photos)</span>
+          <p class="hint">Upload 1, 2, 5, or up to 10 images for this work. Only the photos you add will save and display on the website. Slide 1 is the cover image; you can also tag a Before &amp; After pair for the interactive comparison slider.</p>
           <label class="drop" id="drop">
             <input id="p-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple>
-            <b>Choose photos</b>
-            <small>or drop them here · JPG, PNG or WebP · 10 MB each</small>
+            <b id="drop-title">Choose 1 to 10 photos</b>
+            <small id="drop-sub">or drag &amp; drop them here &middot; JPG, PNG, WebP, or AVIF &middot; up to 10 MB each</small>
           </label>
         </div>
 
         <ul class="shots" id="shots"></ul>
         <p class="hint" id="shot-count"></p>
-
-        <p class="hint">Saving keeps a project as a draft. Publish it when it is ready and it shows on the website straight away.</p>
+        <p class="progress-msg" id="p-progress" role="status" hidden></p>
 
         <div class="editor-actions">
-          <button class="btn primary flush" type="submit" id="p-save">Save draft</button>
-          <button class="btn ghost" type="button" id="p-publish">Save and publish</button>
+          <button class="btn primary flush" type="button" id="p-publish">Save &amp; publish to site</button>
+          <button class="btn ghost" type="submit" id="p-save">Save as draft</button>
         </div>
       </form>
     </div>
   </section>
 
 </main>
+
+<!-- Multi-Slide Work Preview Dialog -->
+<dialog class="preview-dlg" id="preview-dlg" aria-labelledby="pv-title">
+  <div class="pv-inner">
+    <div class="pv-head">
+      <div>
+        <span class="eyebrow" id="pv-meta">Slide Preview</span>
+        <h2 id="pv-title"></h2>
+      </div>
+      <button class="icon-btn" type="button" id="pv-close" aria-label="Close preview">&times;</button>
+    </div>
+    <p class="pv-desc" id="pv-desc" hidden></p>
+    <div class="pv-compare" id="pv-compare" hidden>
+      <figure><img id="pv-before" alt="Before"><figcaption>Before</figcaption></figure>
+      <figure><img id="pv-after" alt="After"><figcaption>After</figcaption></figure>
+    </div>
+    <div class="pv-carousel" id="pv-carousel" hidden>
+      <div class="pv-stage">
+        <img id="pv-main-img" alt="">
+        <button class="pv-arrow is-prev" type="button" id="pv-prev" aria-label="Previous slide">&lsaquo;</button>
+        <button class="pv-arrow is-next" type="button" id="pv-next" aria-label="Next slide">&rsaquo;</button>
+      </div>
+      <div class="pv-bar">
+        <span id="pv-slide-cap"></span>
+        <strong id="pv-slide-count"></strong>
+      </div>
+    </div>
+    <div class="pv-grid" id="pv-grid"></div>
+  </div>
+</dialog>
 
 <script src="../site-config.js"></script>
 <script src="admin.js"></script>

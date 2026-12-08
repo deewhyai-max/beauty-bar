@@ -1,0 +1,19 @@
+{
+  "name": "beauty-bar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Beauty Bar hair and beauty salon website and studio admin portal",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check app.js && node --check site-config.js && node --check admin/admin.js && node --check admin/portfolio.js",
+    "lint": "node --check server.js && node --check app.js && node --check site-config.js && node --check admin/admin.js && node --check admin/portfolio.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
