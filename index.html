@@ -155,7 +155,7 @@
         <div class="hero-socials" aria-label="Follow Beauty Bar">
           <a class="soc-link" href="https://www.instagram.com/beautybarsaloncolleyville?lqvp=MWZzcHNhNHUzbWZ4NA==" target="_blank" rel="noopener" aria-label="Beauty Bar on Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-            <span>@beautybarsaloncolleyville</span>
+            <span>Instagram</span>
           </a>
           <span class="sep" aria-hidden="true">&middot;</span>
           <a class="soc-link" href="https://www.facebook.com/share/1JZuwZpmWp/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Beauty Bar by Haley Russell on Facebook">
@@ -369,8 +369,8 @@
     <div class="works-grid" id="work-grid"></div>
 
     <div class="center-cta" data-reveal>
-      <a class="elink elink-lg" href="https://www.instagram.com/beautybarsaloncolleyville?lqvp=MWZzcHNhNHUzbWZ4NA==" target="_blank" rel="noopener">
-        <span>See more daily work on Instagram</span>
+      <a class="elink elink-lg" href="#book" data-book>
+        <span>Book your look online</span>
         <span class="arrow" aria-hidden="true">&rarr;</span>
       </a>
     </div>
@@ -382,13 +382,13 @@
   <div class="wrap">
     <div class="section-head-split" data-stagger>
       <div>
-        <p class="kicker" data-reveal>Inside the studio &middot; @beautybarsaloncolleyville</p>
+        <p class="kicker" data-reveal>Inside the studio &middot; Colleyville, TX</p>
         <h2 class="display-lg" id="showcase-heading" data-reveal>
           Specialties, location &amp; <em>signature</em> focus.
         </h2>
       </div>
       <p class="section-note" data-reveal>
-        Explore our core salon specialties, Colleyville suite directions on Google Maps, and weekly transformations on Instagram.
+        Explore our core salon specialties, Colleyville suite directions, and tailored hair care&mdash;ready to request directly online.
       </p>
     </div>
 
@@ -472,26 +472,25 @@
       </article>
 
       <article class="eg-card" data-card-reveal>
-        <a class="slide-card" href="https://www.instagram.com/beautybarsaloncolleyville?lqvp=MWZzcHNhNHUzbWZ4NA==" target="_blank" rel="noopener">
-          <div class="slide-media slide-specimen specimen-bridal" aria-hidden="true">
+        <a class="slide-card" href="#book" data-book data-service="Olaplex Moisture Mask">
+          <div class="slide-media slide-specimen specimen-bridal specimen-care" aria-hidden="true">
             <div class="spec-inner">
-              <span class="spec-label">04 &middot; Instagram &middot; 152 Posts</span>
-              <div class="spec-ig-mark">
-                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
-                  <rect x="6" y="6" width="36" height="36" rx="10"/>
-                  <circle cx="24" cy="24" r="8.5"/>
-                  <circle cx="34.5" cy="13.5" r="2" fill="currentColor" stroke="none"/>
-                </svg>
-              </div>
-              <p class="spec-quote"><em>@beautybarsaloncolleyville</em><br>Explore live hair transformations, blonding reels &amp; bridal looks.</p>
+              <span class="spec-label">04 &middot; Cuts, Finish &amp; Bond Care</span>
+              <ul class="spec-list spec-list-dark">
+                <li><span>Women&rsquo;s Haircut</span><i>Custom shape &amp; movement</i></li>
+                <li><span>Olaplex Moisture Mask</span><i>Deep bond &amp; shine</i></li>
+                <li><span>Blowdry And Style</span><i>Bouncy salon finish</i></li>
+                <li><span>Men&rsquo;s Cut &amp; Beard</span><i>Clean, tailored lines</i></li>
+              </ul>
+              <p class="spec-quote"><em>Healthy hair first</em><br>Precision cutting, restorative hydration masks, and smooth blowouts tailored for every visit.</p>
             </div>
           </div>
           <div class="slide-foot">
             <div>
-              <p class="slide-meta">04 &middot; Live gallery &amp; updates</p>
-              <h3 class="slide-title">Follow on Instagram</h3>
+              <p class="slide-meta">04 &middot; Haircuts, masks &amp; styling</p>
+              <h3 class="slide-title">Precision Cuts &amp; Bond Care</h3>
             </div>
-            <span class="elink-inline">Open IG &rarr;</span>
+            <span class="elink-inline">Book &rarr;</span>
           </div>
         </a>
       </article>
@@ -702,7 +701,7 @@
 
         <details class="faq-item" data-reveal>
           <summary><span>How do I get a price quote for color or blonding?</span><i aria-hidden="true"></i></summary>
-          <p>Because pricing depends on hair length, density, and prior color history, send a quick text to +1 817-209-8971 or DM @beautybarsaloncolleyville on Instagram for a personalized estimate.</p>
+          <p>Because pricing depends on hair length, density, and prior color history, request a visit directly on this page or text +1 817-209-8971 for a personalized estimate.</p>
         </details>
 
         <details class="faq-item" data-reveal>
@@ -894,6 +893,11 @@
           <span class="bk-err" id="bk-phone-err" role="status"></span>
         </div>
         <div class="bk-field bk-full">
+          <label for="bk-email">Email address</label>
+          <input id="bk-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="you@example.com" required>
+          <span class="bk-err" id="bk-email-err" role="status"></span>
+        </div>
+        <div class="bk-field bk-full">
           <label for="bk-notes">Client notes or requests <em>(optional)</em></label>
           <input id="bk-notes" name="notes" type="text" maxlength="400" placeholder="Past color history, sensitivities, or wedding date">
         </div>
@@ -915,6 +919,7 @@
         <div><dt>Time</dt><dd id="bk-s-time"></dd></div>
         <div><dt>Name</dt><dd id="bk-s-name"></dd></div>
         <div><dt>Phone</dt><dd id="bk-s-phone"></dd></div>
+        <div id="bk-s-email-row" hidden><dt>Email</dt><dd id="bk-s-email"></dd></div>
         <div id="bk-s-notes-row" hidden><dt>Client Notes</dt><dd id="bk-s-notes"></dd></div>
       </dl>
       <div class="bk-actions">

@@ -163,6 +163,10 @@
     var msg = 'Beauty Bar: about your ' + (row.service || 'appointment') + color + ' request on ' + fmtDate(row.preferred_date) + ' at ' + (row.preferred_time || '') + '.';
     return 'sms:' + (d.length === 10 ? '+1' + d : d) + '?body=' + encodeURIComponent(msg);
   };
+  var mailtoHref = function(row){
+    var sub = 'Beauty Bar: ' + (row.service || 'Appointment') + ' request for ' + fmtDate(row.preferred_date);
+    return 'mailto:' + encodeURIComponent(row.email || '') + '?subject=' + encodeURIComponent(sub);
+  };
 
   var rows = [];
   var filter = 'all';
@@ -247,6 +251,12 @@
     tel.href = telHref(row.phone);
     tel.textContent = fmtUSPhone(row.phone);
     body.appendChild(kv('Phone', tel));
+    if (row.email) {
+      var mail = document.createElement('a');
+      mail.href = mailtoHref(row);
+      mail.textContent = row.email;
+      body.appendChild(kv('Email', mail));
+    }
     body.appendChild(kv('Requested', node('span', '', fmtCreated(row.created_at))));
     if (row.notes) body.appendChild(kv('Client Notes', node('span', '', row.notes)));
 
@@ -279,6 +289,11 @@
     });
     actions.appendChild(call);
     actions.appendChild(text);
+    if (row.email) {
+      var mailBtn = node('a', 'btn ghost sm', 'Email');
+      mailBtn.href = mailtoHref(row);
+      actions.appendChild(mailBtn);
+    }
     actions.appendChild(node('span', 'grow'));
     actions.appendChild(del);
 

@@ -559,7 +559,7 @@
     var colorSelectedEl = $('#bk-color-selected');
     var colorBtns = $$('[data-bk-color]', dlg);
     var dateEl = $('#bk-date'), timeEl = $('#bk-time');
-    var nameEl = $('#bk-name'), phoneEl = $('#bk-phone'), notesEl = $('#bk-notes');
+    var nameEl = $('#bk-name'), phoneEl = $('#bk-phone'), emailEl = $('#bk-email'), notesEl = $('#bk-notes');
     var submitBtn = $('#bk-submit'), feedbackBox = $('#bk-feedback'), statusLabel = $('#bk-status-label'), noteEl = $('#bk-note');
     var lastFocus = null;
     var lastPhoneVal = '';
@@ -804,7 +804,7 @@
 
     var validate = function(){
       var problems = [];
-      [serviceEl, dateEl, timeEl, nameEl, phoneEl].forEach(clearError);
+      [serviceEl, dateEl, timeEl, nameEl, phoneEl, emailEl].forEach(clearError);
 
       if (!serviceEl.value) { setError(serviceEl, 'Select a service from the menu above.'); problems.push(svcSearchEl || svcListEl); }
       if (!dateEl.value) { setError(dateEl, 'Pick a date.'); problems.push(dateEl); }
@@ -828,6 +828,11 @@
       } else {
         phoneEl.value = formatUSPhone(rawDigits);
         lastPhoneVal = phoneEl.value;
+      }
+      var emailVal = emailEl ? emailEl.value.trim() : '';
+      if (emailEl && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+        setError(emailEl, 'Enter a valid email address, e.g. you@example.com.');
+        problems.push(emailEl);
       }
 
       if (problems.length) {
@@ -886,31 +891,24 @@
     };
 
     var saveRequest = function(payload){
-      return postBooking(payload).then(function(r){
-        if (r.ok) return;
-        /* Graceful fallback if DB hasn't added hair_color or notes columns yet */
-        if (r.status === 400 && (payload.hair_color || payload.notes)) {
-          var withoutColor = {
-            service: payload.service,
-            preferred_date: payload.preferred_date,
-            preferred_time: payload.preferred_time,
-            customer_name: payload.customer_name,
-            phone: payload.phone
-          };
-          if (payload.notes) withoutColor.notes = payload.notes;
-          return postBooking(withoutColor).then(function(r2){
-            if (r2.ok) return;
-            if (r2.status === 400 && withoutColor.notes) {
-              delete withoutColor.notes;
-              return postBooking(withoutColor).then(function(r3){
-                if (!r3.ok) throw new Error('HTTP ' + r3.status);
-              });
-            }
-            throw new Error('HTTP ' + r2.status);
-          });
-        }
-        throw new Error('HTTP ' + r.status);
-      });
+      var attempt = function(body){
+        return postBooking(body).then(function(r){
+          if (r.ok) return;
+          /* Graceful fallback if DB hasn't added hair_color, email, or notes columns yet */
+          if (r.status === 400) {
+            return r.text().then(function(txt){
+              var optKeys = ['hair_color', 'email', 'notes'].filter(function(k){ return body[k] !== undefined; });
+              if (!optKeys.length) throw new Error('HTTP 400');
+              var next = Object.assign({}, body);
+              var matched = optKeys.find(function(k){ return txt.indexOf(k) !== -1; });
+              delete next[matched || optKeys[0]];
+              return attempt(next);
+            });
+          }
+          throw new Error('HTTP ' + r.status);
+        });
+      };
+      return attempt(payload);
     };
 
     form.addEventListener('submit', function(e){
@@ -919,6 +917,7 @@
       var timeText = fmt(+timeEl.value);
       var name = nameEl.value.trim();
       var phone = formatUSPhone(phoneEl.value);
+      var email = emailEl ? emailEl.value.trim().toLowerCase() : '';
       var hairColor = colorInputEl ? colorInputEl.value.trim() : '';
       var notes = notesEl ? notesEl.value.trim() : '';
 
@@ -932,6 +931,11 @@
       $('#bk-s-time').textContent = timeText;
       $('#bk-s-name').textContent = name;
       $('#bk-s-phone').textContent = phone;
+      var emailRow = $('#bk-s-email-row');
+      if (emailRow) {
+        emailRow.hidden = !email;
+        $('#bk-s-email').textContent = email;
+      }
       var notesRow = $('#bk-s-notes-row');
       if (notesRow) {
         notesRow.hidden = !notes;
@@ -942,6 +946,7 @@
         (hairColor ? ' (' + hairColor + ')' : '') +
         ' on ' + longDate(dateEl.value) + ' at ' + timeText +
         '. Name: ' + name + '. Phone: ' + phone +
+        (email ? '. Email: ' + email : '') +
         (notes ? '. Notes: ' + notes : '');
       $('#bk-text').href = 'sms:' + TEL + '?body=' + encodeURIComponent(msg);
 
@@ -955,6 +960,7 @@
         customer_name: name,
         phone: phone
       };
+      if (email) payload.email = email;
       if (hairColor) payload.hair_color = hairColor;
       if (notes) payload.notes = notes;
 
@@ -992,8 +998,8 @@
       lastPhoneVal = formatted;
     });
 
-    [timeEl, nameEl].forEach(function(f){
-      f.addEventListener('input', function(){ clearError(f); });
+    [timeEl, nameEl, emailEl].forEach(function(f){
+      if (f) f.addEventListener('input', function(){ clearError(f); });
     });
     fillTimes();
   })();

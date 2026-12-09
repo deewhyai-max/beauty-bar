@@ -2,7 +2,7 @@
 -- Beauty Bar by Haley Russell — Complete Supabase Database & Storage Setup
 -- ============================================================================
 -- Includes:
---   1. public.bookings        (online appointment requests: service, hair_color, notes, US phone, status)
+--   1. public.bookings        (online appointment requests: service, hair_color, email, notes, US phone, status)
 --   2. public.staff           (authorized admin allowlist)
 --   3. public.projects        (portfolio works: title, category, caption/description, publish toggle, order)
 --   4. public.project_images  (1 to 10 slides per work, caption, gallery/before/after role, slide order)
@@ -15,7 +15,7 @@
 --   2. Paste this entire file and click Run.
 --   3. Create your admin user in Authentication -> Users -> Add user
 --      (then turn off public sign-ups under Authentication -> Providers -> Email).
---   4. Add that user's email/id to public.staff (see step 9 at the bottom) and sign in at /admin/.
+--   4. Add that user's email/id to public.staff (see step 10 at the bottom) and sign in at /admin/.
 --
 -- Safe to re-run: every statement is idempotent.
 -- ============================================================================
@@ -23,7 +23,7 @@
 create extension if not exists "pgcrypto";
 
 -- ---------------------------------------------------------------------------
--- 1. Booking requests (with dedicated hair_color & notes columns)
+-- 1. Booking requests (with dedicated hair_color, email & notes columns)
 -- ---------------------------------------------------------------------------
 create table if not exists public.bookings (
   id             uuid primary key default gen_random_uuid(),
@@ -34,6 +34,7 @@ create table if not exists public.bookings (
   preferred_time text not null check (char_length(preferred_time) between 1 and 20),
   customer_name  text not null check (char_length(customer_name) between 1 and 120),
   phone          text not null check (char_length(phone) between 7 and 40),
+  email          text check (email is null or char_length(email) <= 160),
   notes          text check (notes is null or char_length(notes) <= 600),
   status         text not null default 'new'
                  check (status in ('new', 'confirmed', 'completed', 'cancelled'))
@@ -42,6 +43,9 @@ create table if not exists public.bookings (
 -- Upgrade safely if an earlier table already exists
 alter table public.bookings
   add column if not exists hair_color text;
+
+alter table public.bookings
+  add column if not exists email text;
 
 alter table public.bookings
   add column if not exists notes text;

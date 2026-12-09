@@ -1197,6 +1197,19 @@ ul, ol { padding: 0; list-style: none; }
   text-align: right;
 }
 
+.spec-list-dark {
+  border-top-color: rgba(122, 28, 36, 0.22);
+}
+.spec-list-dark li {
+  border-bottom-color: rgba(122, 28, 36, 0.14);
+}
+.spec-list-dark span {
+  color: var(--ink);
+}
+.spec-list-dark i {
+  color: var(--accent);
+}
+
 .spec-loc-pin {
   display: inline-flex;
   align-items: center;
@@ -1242,13 +1255,6 @@ ul, ol { padding: 0; list-style: none; }
   border-radius: 2px;
   border: 1px solid rgba(28, 24, 23, 0.12);
 }
-.spec-ig-mark {
-  display: grid;
-  place-items: center;
-  padding-block: 14px;
-  color: var(--accent);
-}
-.spec-ig-mark svg { width: 56px; height: 56px; }
 
 .spec-quote {
   font-family: var(--font-display);
