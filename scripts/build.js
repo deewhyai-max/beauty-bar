@@ -44,9 +44,14 @@ const PUBLIC_FILES = [
   ['admin/admin.css', 'admin/admin.css'],
   ['admin/admin.js', 'admin/admin.js'],
   ['admin/portfolio.js', 'admin/portfolio.js'],
-  ['assets/studio-chair.jpg', 'assets/studio-chair.jpg'],
-  ['assets/studio-craft.jpg', 'assets/studio-craft.jpg'],
   ['public/assets/aistudio/IMG_0143_fc1fe289.jpeg', 'assets/aistudio/IMG_0143_fc1fe289.jpeg'],
+  ['public/assets/aistudio/IMG_0271_cafc85cd.png', 'assets/aistudio/IMG_0271_cafc85cd.png'],
+  ['public/assets/aistudio/IMG_0264_277c6878.jpeg', 'assets/aistudio/IMG_0264_277c6878.jpeg'],
+  ['public/assets/aistudio/IMG_0270_94bd876f.jpeg', 'assets/aistudio/IMG_0270_94bd876f.jpeg'],
+  ['public/assets/aistudio/IMG_0269_fe3ac2d3.jpeg', 'assets/aistudio/IMG_0269_fe3ac2d3.jpeg'],
+  ['public/assets/aistudio/IMG_0268_780f56ef.jpeg', 'assets/aistudio/IMG_0268_780f56ef.jpeg'],
+  ['public/assets/aistudio/IMG_0267_6bd66347.jpeg', 'assets/aistudio/IMG_0267_6bd66347.jpeg'],
+  ['public/assets/aistudio/IMG_0266_fd20372a.jpeg', 'assets/aistudio/IMG_0266_fd20372a.jpeg'],
 ];
 
 for (const [srcRel, destRel] of PUBLIC_FILES) {

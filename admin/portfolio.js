@@ -31,11 +31,39 @@
   var pvSlideCap = $('#pv-slide-cap'), pvSlideCount = $('#pv-slide-count');
   var newBtn = $('#new-project'), cancelBtn = $('#editor-cancel');
 
+  var seedBtn = $('#seed-starter');
   var projects = [];
   var editing = null;
   var busy = false;
   var hasCategoryCol = true;
   var pvSlides = [], pvIdx = 0;
+
+  var STARTER_WORKS = [
+    {
+      title: 'Lived-In Dimensional Balayage',
+      category: 'Partial Balayage',
+      description: 'Soft, hand-painted ribbons melted seamlessly from a natural brunette base into creamy blonde ends inside Suite #400.',
+      published: true,
+      sort_order: 0,
+      slides: [
+        { storage_path: '/assets/aistudio/IMG_0264_277c6878.jpeg', caption: 'Finished dimensional balayage & glossy waves in Beauty Bar Suite #400', role: 'gallery' },
+        { storage_path: '/assets/aistudio/IMG_0270_94bd876f.jpeg', caption: 'Seamless brunette-to-blonde blend from the back', role: 'gallery' },
+        { storage_path: '/assets/aistudio/IMG_0269_fe3ac2d3.jpeg', caption: 'Sunlit face-framing ribbons and soft ends', role: 'gallery' },
+        { storage_path: '/assets/aistudio/IMG_0268_780f56ef.jpeg', caption: 'Rich tonal contrast sculpted in soft waves', role: 'gallery' }
+      ]
+    },
+    {
+      title: 'Cool Ash Babylights & Shadow Root',
+      category: 'Full Babylight',
+      description: 'Ultra-fine neutral ash babylights with soft depth at the root for effortless movement and cool shine.',
+      published: true,
+      sort_order: 1,
+      slides: [
+        { storage_path: '/assets/aistudio/IMG_0267_6bd66347.jpeg', caption: 'Cool dimensional ash waves finished in-studio', role: 'gallery' },
+        { storage_path: '/assets/aistudio/IMG_0266_fd20372a.jpeg', caption: 'Seamless shadow root melting into neutral blonde movement', role: 'gallery' }
+      ]
+    }
+  ];
 
   var node = function(tag, cls, text){
     var el = document.createElement(tag);
@@ -43,8 +71,11 @@
     if (text != null) el.textContent = text;
     return el;
   };
+  var isExternalOrBundled = function(path){ return /^(https?:\/\/|\/)/i.test(String(path || '')); };
   var photoURL = function(path, bust){
-    var clean = String(path || '').split('/').map(encodeURIComponent).join('/');
+    var raw = String(path || '');
+    if (isExternalOrBundled(raw)) return raw;
+    var clean = raw.split('/').map(encodeURIComponent).join('/');
     return PHOTO + clean + (bust ? '?v=' + encodeURIComponent(bust) : '');
   };
   var stamp = function(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
@@ -167,7 +198,9 @@
   var removeProject = function(p){
     var n = (p.project_images || []).length;
     if (!window.confirm('Delete \u201c' + p.title + '\u201d' + (n ? ' and its ' + n + (n === 1 ? ' photo' : ' slides') : '') + '? This cannot be undone.')) return;
-    var paths = (p.project_images || []).map(function(i){ return i.storage_path; });
+    var paths = (p.project_images || [])
+      .map(function(i){ return i.storage_path; })
+      .filter(function(path){ return path && !isExternalOrBundled(path); });
     busy = true;
     CORE.api('/rest/v1/projects?id=eq.' + encodeURIComponent(p.id), { method: 'DELETE' })
       .then(function(){
@@ -184,7 +217,7 @@
       .catch(function(err){ busy = false; handleError(err, 'Could not delete that work.'); });
   };
 
-  var projectCard = function(p){
+  var projectCard = function(p, idx){
     var li = node('li', 'project');
     var thumb = node('div', 'p-thumb');
     var c = cover(p);
@@ -201,14 +234,15 @@
 
     var main = node('div', 'p-main');
     var top = node('div', 'p-top');
+    var pos = (idx + 1 < 10 ? '0' : '') + (idx + 1);
     top.appendChild(node('h3', '', p.title || 'Untitled work'));
-    top.appendChild(node('span', 'badge ' + (p.published ? 'live' : 'draft'), p.published ? 'Live on site' : 'Draft'));
+    top.appendChild(node('span', 'badge ' + (p.published ? 'live' : 'draft'), p.published ? 'Live \u00b7 #' + pos : 'Draft'));
     main.appendChild(top);
 
     if (p.description) main.appendChild(node('p', 'p-desc', p.description));
 
     var n = (p.project_images || []).length;
-    var metaParts = [n ? n + ' / ' + MAX_SLIDES + (n === 1 ? ' slide' : ' slides') : 'No slides yet'];
+    var metaParts = ['Position #' + pos, n ? n + ' / ' + MAX_SLIDES + (n === 1 ? ' slide' : ' slides') : 'No slides yet'];
     if (p.category) metaParts.push(p.category);
     main.appendChild(node('p', 'p-meta', metaParts.join(' \u00b7 ')));
 
@@ -267,7 +301,7 @@
     listEl.textContent = '';
     if (!projects.length) { emptyEl.hidden = false; return; }
     emptyEl.hidden = true;
-    projects.forEach(function(p){ listEl.appendChild(projectCard(p)); });
+    projects.forEach(function(p, idx){ listEl.appendChild(projectCard(p, idx)); });
   };
 
   var shotRow = function(shot, index, total){
@@ -552,7 +586,9 @@
       if (!removed.length) return id;
       setProgress('Removing deleted slides\u2026');
       var ids = removed.map(function(r){ return encodeURIComponent(r.id); }).join(',');
-      var paths = removed.map(function(r){ return r.path; }).filter(Boolean);
+      var paths = removed
+        .map(function(r){ return r.path; })
+        .filter(function(path){ return path && !isExternalOrBundled(path); });
       editing.removed = [];
       return CORE.api('/rest/v1/project_images?id=in.(' + ids + ')', { method: 'DELETE' }).then(function(){
         if (paths.length) {
@@ -698,6 +734,74 @@
     });
     if (pvClose) pvClose.addEventListener('click', closePreview);
     pvDlg.addEventListener('click', function(e){ if (e.target === pvDlg) closePreview(); });
+  }
+
+  if (seedBtn) {
+    seedBtn.addEventListener('click', function(){
+      if (busy) return;
+      busy = true;
+      seedBtn.disabled = true;
+      seedBtn.textContent = 'Loading starter works\u2026';
+      showError('');
+
+      var insertOne = function(item){
+        var body = {
+          title: item.title,
+          description: item.description,
+          published: item.published,
+          sort_order: item.sort_order
+        };
+        if (hasCategoryCol) body.category = item.category;
+        return CORE.api('/rest/v1/projects', {
+          method: 'POST',
+          body: JSON.stringify(body),
+          prefer: 'return=representation'
+        }).catch(function(err){
+          if (hasCategoryCol && err && err.status === 400) {
+            hasCategoryCol = false;
+            delete body.category;
+            return CORE.api('/rest/v1/projects', {
+              method: 'POST',
+              body: JSON.stringify(body),
+              prefer: 'return=representation'
+            });
+          }
+          throw err;
+        }).then(function(rows){
+          var row = Array.isArray(rows) ? rows[0] : rows;
+          if (!row || !row.id) throw new Error('Starter project could not be created.');
+          var slidesPayload = item.slides.map(function(s, idx){
+            return {
+              project_id: row.id,
+              storage_path: s.storage_path,
+              caption: s.caption,
+              role: s.role || 'gallery',
+              sort_order: idx
+            };
+          });
+          return CORE.api('/rest/v1/project_images', {
+            method: 'POST',
+            body: JSON.stringify(slidesPayload),
+            prefer: 'return=minimal'
+          });
+        });
+      };
+
+      STARTER_WORKS.reduce(function(chain, item){
+        return chain.then(function(){ return insertOne(item); });
+      }, Promise.resolve()).then(function(){
+        busy = false;
+        seedBtn.disabled = false;
+        seedBtn.textContent = 'Load starter Balayage works';
+        showSuccess('Loaded 2 starter Balayage works into your database. Edit, reorder, or delete anytime!', true);
+        load();
+      }).catch(function(err){
+        busy = false;
+        seedBtn.disabled = false;
+        seedBtn.textContent = 'Load starter Balayage works';
+        handleError(err, 'Could not load starter works.');
+      });
+    });
   }
 
   document.addEventListener('bb:start', function(){ setTab('bookings'); });

@@ -238,6 +238,7 @@ h1 {
   margin-top: 14px;
   background: var(--surface-1);
 }
+.empty .btn { margin-top: 14px; }
 [hidden] { display: none !important; }
 
 /* Tabs — interactive segmented control */

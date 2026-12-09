@@ -2,19 +2,20 @@
 -- Beauty Bar by Haley Russell — Complete Supabase Database & Storage Setup
 -- ============================================================================
 -- Includes:
---   1. public.bookings        (online appointment requests with full service menu)
+--   1. public.bookings        (online appointment requests: service, hair_color, notes, US phone, status)
 --   2. public.staff           (authorized admin allowlist)
 --   3. public.projects        (portfolio works: title, category, caption/description, publish toggle, order)
 --   4. public.project_images  (1 to 10 slides per work, caption, gallery/before/after role, slide order)
 --   5. storage.buckets        ('work-photos' public bucket, 10 MB per image, image MIME types)
---   6. Row Level Security     (public read for published works, public insert for bookings, staff-only admin)
+--   6. Starter portfolio works (2 real multi-slide Balayage works seeded only when projects is empty)
+--   7. Row Level Security     (public read for published works, public insert for bookings, staff-only admin)
 --
 -- How to run:
 --   1. Open Supabase Dashboard -> SQL Editor -> New query.
 --   2. Paste this entire file and click Run.
 --   3. Create your admin user in Authentication -> Users -> Add user
 --      (then turn off public sign-ups under Authentication -> Providers -> Email).
---   4. Add that user's email/id to public.staff (see step at the bottom) and sign in at /admin/.
+--   4. Add that user's email/id to public.staff (see step 9 at the bottom) and sign in at /admin/.
 --
 -- Safe to re-run: every statement is idempotent.
 -- ============================================================================
@@ -22,12 +23,13 @@
 create extension if not exists "pgcrypto";
 
 -- ---------------------------------------------------------------------------
--- 1. Booking requests
+-- 1. Booking requests (with dedicated hair_color & notes columns)
 -- ---------------------------------------------------------------------------
 create table if not exists public.bookings (
   id             uuid primary key default gen_random_uuid(),
   created_at     timestamptz not null default now(),
   service        text not null check (char_length(service) between 1 and 120),
+  hair_color     text check (hair_color is null or char_length(hair_color) <= 120),
   preferred_date date not null,
   preferred_time text not null check (char_length(preferred_time) between 1 and 20),
   customer_name  text not null check (char_length(customer_name) between 1 and 120),
@@ -37,7 +39,10 @@ create table if not exists public.bookings (
                  check (status in ('new', 'confirmed', 'completed', 'cancelled'))
 );
 
--- Upgrade safely if an earlier table exists
+-- Upgrade safely if an earlier table already exists
+alter table public.bookings
+  add column if not exists hair_color text;
+
 alter table public.bookings
   add column if not exists notes text;
 
@@ -321,7 +326,47 @@ create policy "staff can remove work photos"
   using (bucket_id = 'work-photos' and public.is_staff());
 
 -- ---------------------------------------------------------------------------
--- 9. Granting admin access to the owner's email (run after creating the user)
+-- 9. Seed starter portfolio works once if public.projects is empty
+--    (Editable & deletable right inside /admin/ -> Portfolio Works)
+-- ---------------------------------------------------------------------------
+do $$
+declare
+  p1 uuid := '11111111-1111-4111-8111-111111111101';
+  p2 uuid := '11111111-1111-4111-8111-111111111102';
+begin
+  if not exists (select 1 from public.projects) then
+    insert into public.projects (id, title, category, description, published, sort_order)
+    values
+      (
+        p1,
+        'Lived-In Dimensional Balayage',
+        'Partial Balayage',
+        'Soft, hand-painted ribbons melted seamlessly from a natural brunette base into creamy blonde ends inside Suite #400.',
+        true,
+        0
+      ),
+      (
+        p2,
+        'Cool Ash Babylights & Shadow Root',
+        'Full Babylight',
+        'Ultra-fine neutral ash babylights with soft depth at the root for effortless movement and cool shine.',
+        true,
+        1
+      );
+
+    insert into public.project_images (project_id, storage_path, caption, role, sort_order)
+    values
+      (p1, '/assets/aistudio/IMG_0264_277c6878.jpeg', 'Finished dimensional balayage & glossy waves in Beauty Bar Suite #400', 'gallery', 0),
+      (p1, '/assets/aistudio/IMG_0270_94bd876f.jpeg', 'Seamless brunette-to-blonde blend from the back', 'gallery', 1),
+      (p1, '/assets/aistudio/IMG_0269_fe3ac2d3.jpeg', 'Sunlit face-framing ribbons and soft ends', 'gallery', 2),
+      (p1, '/assets/aistudio/IMG_0268_780f56ef.jpeg', 'Rich tonal contrast sculpted in soft waves', 'gallery', 3),
+      (p2, '/assets/aistudio/IMG_0267_6bd66347.jpeg', 'Cool dimensional ash waves finished in-studio', 'gallery', 0),
+      (p2, '/assets/aistudio/IMG_0266_fd20372a.jpeg', 'Seamless shadow root melting into neutral blonde movement', 'gallery', 1);
+  end if;
+end $$;
+
+-- ---------------------------------------------------------------------------
+-- 10. Granting admin access to the owner's email (run after creating the user)
 -- ---------------------------------------------------------------------------
 -- insert into public.staff (user_id, email)
 -- select id, email from auth.users where lower(email) = lower('owner@example.com')

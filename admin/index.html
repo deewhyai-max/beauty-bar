@@ -101,7 +101,7 @@
         <div>
           <span class="eyebrow">Portfolio &middot; Works Gallery</span>
           <h1>Your works</h1>
-          <p class="sub">Upload Instagram-style multi-slide works directly to the main website. Add a title, service category, caption, and anywhere from <strong>1 to 10 photos</strong> per work. Save 2, 5, or all 10 slides&mdash;every saved photo appears automatically once published, and you can edit any work later to add more slides.</p>
+          <p class="sub">Upload Instagram-style multi-slide works directly to the main website. Position <strong>#01</strong> sits first at the top of the gallery on the homepage, with <strong>#02</strong> below&mdash;whenever you publish a new work, it lands at <strong>#01</strong> automatically. Save anywhere from <strong>1 to 10 photos</strong> per work, and edit or delete any work at any time.</p>
         </div>
         <button class="btn primary flush" id="new-project" type="button">+ New work</button>
       </div>
@@ -109,7 +109,10 @@
       <p class="alert" id="work-error" role="alert" hidden></p>
       <p class="success-banner" id="work-success" role="status" hidden></p>
       <ul class="projects" id="projects"></ul>
-      <p class="empty" id="work-empty" hidden>No works uploaded yet. Click &ldquo;+ New work&rdquo; to upload 1&ndash;10 slides and publish straight to the main website.</p>
+      <div class="empty" id="work-empty" hidden>
+        <p>No custom works in your workspace database yet. Upload your own 1&ndash;10 slide work or load the starter Balayage works into the database so you can edit or delete them anytime.</p>
+        <button class="btn ghost sm" id="seed-starter" type="button">Load starter Balayage works</button>
+      </div>
 
       <!-- Work editor -->
       <form class="card editor" id="editor" hidden novalidate>
@@ -133,26 +136,28 @@
             <span>Service category <em>(optional)</em></span>
             <select id="p-category">
               <option value="">General / Choose service</option>
-              <option>All Over Color</option>
-              <option>Full Babylight</option>
               <option>Partial Balayage</option>
+              <option>Full Babylight</option>
+              <option>All Over Color</option>
               <option>Custom Color</option>
               <option>Color Correction</option>
               <option>Bridal Updo</option>
+              <option>Bridal Trial</option>
               <option>Event Styling</option>
-              <option>Women’s Haircut</option>
               <option>Base Color</option>
               <option>Bleach Retouch</option>
               <option>Bleach Wash</option>
               <option>Blowdry And Style</option>
-              <option>Bridal Trial</option>
               <option>Coloring Technique</option>
               <option>Face Framing Highlights</option>
               <option>Full Highlight</option>
               <option>Hair Color</option>
               <option>Makeup Application</option>
               <option>Makeup Tutorial</option>
+              <option>Women’s Haircut</option>
+              <option>Women’s Cut</option>
               <option>Men’s Haircut</option>
+              <option>Men's Cut</option>
               <option>Mens Color</option>
               <option>Beard Trim</option>
               <option>Kids Cut</option>

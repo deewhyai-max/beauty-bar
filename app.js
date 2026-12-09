@@ -34,51 +34,51 @@
   };
 
   var SERVICES = [
-    /* --- Front / Signature Specialties (8) --- */
-    { name: 'All Over Color', cat: 'color', sig: true, tag: 'Signature · Full color', desc: 'Single-process root-to-end color for deep shine, rich tone shifts, or refreshing faded lengths evenly.' },
-    { name: 'Full Babylight', cat: 'blonding', sig: true, tag: 'Signature · Blonding specialist', desc: 'Ultra-fine woven highlights across the entire head for bright, seamless, sunlit blonde dimension.' },
-    { name: 'Partial Balayage', cat: 'blonding', sig: true, tag: 'Signature · Dimensional color', desc: 'Hand-painted brightness through the crown and face frame designed for effortless, soft grow-out.' },
-    { name: 'Custom Color', cat: 'color', sig: true, tag: 'Signature · Bespoke formula', desc: 'Tailored multi-dimensional formulation built around your natural depth, undertone, and inspiration photos.' },
-    { name: 'Color Correction', cat: 'color', sig: true, tag: 'Signature · Corrective work', desc: 'Thoughtful corrective rebalancing for uneven tone, banding, or past box dye with hair integrity first.' },
-    { name: 'Bridal Updo', cat: 'bridal', sig: true, tag: 'Signature · Wedding specialist', desc: 'Structured or softly pinned wedding-day styling engineered to hold cleanly through every photo and dance.' },
-    { name: 'Event Styling', cat: 'bridal', sig: true, tag: 'Signature · Formal styling', desc: 'Polished waves, smooth texture, or tailored formal styling for galas, shoots, proms, and celebrations.' },
-    { name: 'Women\u2019s Haircut', cat: 'cuts', sig: true, tag: 'Signature · Precision cut', desc: 'Customized shaping and movement cut to complement your face shape, texture, and daily styling routine.' },
+    /* --- Front / Signature Specialties (8) matching @beautybarsaloncolleyville focus --- */
+    { name: 'Partial Balayage', cat: 'blonding', sig: true, tag: 'Signature \u00b7 Dimensional color', desc: 'Hand-painted brightness through the crown and face frame designed for effortless, soft grow-out.' },
+    { name: 'Full Babylight', cat: 'blonding', sig: true, tag: 'Signature \u00b7 Blonding specialist', desc: 'Ultra-fine woven highlights across the entire head for bright, seamless, sunlit blonde dimension.' },
+    { name: 'All Over Color', cat: 'color', sig: true, tag: 'Signature \u00b7 Full color', desc: 'Single-process root-to-end color for deep shine, rich tone shifts, or refreshing faded lengths evenly.' },
+    { name: 'Custom Color', cat: 'color', sig: true, tag: 'Signature \u00b7 Bespoke formula', desc: 'Tailored multi-dimensional formulation built around your natural depth, undertone, and inspiration photos.' },
+    { name: 'Color Correction', cat: 'color', sig: true, tag: 'Signature \u00b7 Corrective work', desc: 'Thoughtful corrective rebalancing for uneven tone, banding, or past box dye with hair integrity first.' },
+    { name: 'Bridal Updo', cat: 'bridal', sig: true, tag: 'Signature \u00b7 Wedding specialist', desc: 'Structured or softly pinned wedding-day styling engineered to hold cleanly through every photo and dance.' },
+    { name: 'Bridal Trial', cat: 'bridal', sig: true, tag: 'Signature \u00b7 Bridal preview', desc: 'Unhurried wedding-hair preview to refine placement, veil fit, and details before the big day.' },
+    { name: 'Event Styling', cat: 'bridal', sig: true, tag: 'Signature \u00b7 Formal styling', desc: 'Polished waves, smooth texture, or tailored formal styling for galas, shoots, proms, and celebrations.' },
 
     /* --- Additional Color & Tone --- */
-    { name: 'Base Color', cat: 'color', sig: false, tag: 'Color · Maintenance', desc: 'Targeted base application matched cleanly to your existing shade for smooth regrowth coverage.' },
-    { name: 'Coloring Technique', cat: 'color', sig: false, tag: 'Color · Specialty technique', desc: 'Specialized placement and blending techniques crafted for nuanced tonal depth and shine.' },
-    { name: 'Hair Color', cat: 'color', sig: false, tag: 'Color · Full service', desc: 'Classic salon hair color formulated around your desired richness, warmth, or cool balance.' },
-    { name: 'Mens Color', cat: 'color', sig: false, tag: 'Color · Men\u2019s grooming', desc: 'Natural-looking tone refresh or subtle gray blending tailored for low-maintenance grow-out.' },
-    { name: 'Permanent Color', cat: 'color', sig: false, tag: 'Color · Long-wear coverage', desc: 'Full-coverage permanent formula delivering lasting richness, vibrant tone, and dependable gray coverage.' },
-    { name: 'Root Retouch', cat: 'color', sig: false, tag: 'Color · Regrowth maintenance', desc: 'Precise root application keeping your seamless shade fresh between full-length appointments.' },
-    { name: 'Touch Up', cat: 'color', sig: false, tag: 'Color · Quick refresh', desc: 'Focused between-visit touch up to tidy visible regrowth around the part and hairline.' },
+    { name: 'Base Color', cat: 'color', sig: false, tag: 'Color \u00b7 Maintenance', desc: 'Targeted base application matched cleanly to your existing shade for smooth regrowth coverage.' },
+    { name: 'Coloring Technique', cat: 'color', sig: false, tag: 'Color \u00b7 Specialty technique', desc: 'Specialized placement and blending techniques crafted for nuanced tonal depth and shine.' },
+    { name: 'Hair Color', cat: 'color', sig: false, tag: 'Color \u00b7 Full service', desc: 'Classic salon hair color formulated around your desired richness, warmth, or cool balance.' },
+    { name: 'Mens Color', cat: 'color', sig: false, tag: 'Color \u00b7 Men\u2019s grooming', desc: 'Natural-looking tone refresh or subtle gray blending tailored for low-maintenance grow-out.' },
+    { name: 'Permanent Color', cat: 'color', sig: false, tag: 'Color \u00b7 Long-wear coverage', desc: 'Full-coverage permanent formula delivering lasting richness, vibrant tone, and dependable gray coverage.' },
+    { name: 'Root Retouch', cat: 'color', sig: false, tag: 'Color \u00b7 Regrowth maintenance', desc: 'Precise root application keeping your seamless shade fresh between full-length appointments.' },
+    { name: 'Touch Up', cat: 'color', sig: false, tag: 'Color \u00b7 Quick refresh', desc: 'Focused between-visit touch up to tidy visible regrowth around the part and hairline.' },
 
     /* --- Additional Blonding & Highlights --- */
-    { name: 'Bleach Retouch', cat: 'blonding', sig: false, tag: 'Blonding · Root lightening', desc: 'Controlled regrowth lightening timed carefully for crisp, even blonde lift without overlapping.' },
-    { name: 'Bleach Wash', cat: 'blonding', sig: false, tag: 'Blonding · Gentle clarify', desc: 'Diluted lightening wash to softly lift old pigment buildup, ease brassiness, or prep for fresh tone.' },
-    { name: 'Face Framing Highlights', cat: 'blonding', sig: false, tag: 'Blonding · Brightening', desc: 'Strategic brightness placed around the hairline to softly illuminate features between full sessions.' },
-    { name: 'Full Highlight', cat: 'blonding', sig: false, tag: 'Blonding · All-over lift', desc: 'Traditional full-head foil highlights delivering bright contrast and cohesive dimension throughout.' },
-    { name: 'Partial Highlight', cat: 'blonding', sig: false, tag: 'Blonding · Crown & sides', desc: 'Foil placement focused through the top and sides to refresh brightness while preserving natural depth.' },
-    { name: 'Partial Lowlight', cat: 'blonding', sig: false, tag: 'Blonding · Added depth', desc: 'Richer ribbons woven through lighter hair to restore contrast, warmth, and dimensional fullness.' },
+    { name: 'Bleach Retouch', cat: 'blonding', sig: false, tag: 'Blonding \u00b7 Root lightening', desc: 'Controlled regrowth lightening timed carefully for crisp, even blonde lift without overlapping.' },
+    { name: 'Bleach Wash', cat: 'blonding', sig: false, tag: 'Blonding \u00b7 Gentle clarify', desc: 'Diluted lightening wash to softly lift old pigment buildup, ease brassiness, or prep for fresh tone.' },
+    { name: 'Face Framing Highlights', cat: 'blonding', sig: false, tag: 'Blonding \u00b7 Brightening', desc: 'Strategic brightness placed around the hairline to softly illuminate features between full sessions.' },
+    { name: 'Full Highlight', cat: 'blonding', sig: false, tag: 'Blonding \u00b7 All-over lift', desc: 'Traditional full-head foil highlights delivering bright contrast and cohesive dimension throughout.' },
+    { name: 'Partial Highlight', cat: 'blonding', sig: false, tag: 'Blonding \u00b7 Crown & sides', desc: 'Foil placement focused through the top and sides to refresh brightness while preserving natural depth.' },
+    { name: 'Partial Lowlight', cat: 'blonding', sig: false, tag: 'Blonding \u00b7 Added depth', desc: 'Richer ribbons woven through lighter hair to restore contrast, warmth, and dimensional fullness.' },
 
     /* --- Additional Bridal & Styling --- */
-    { name: 'Blowdry And Style', cat: 'bridal', sig: false, tag: 'Styling · Signature finish', desc: 'Smooth, bouncy salon blowdry finished with volume, polish, or soft bends ready for the day.' },
-    { name: 'Bridal Trial', cat: 'bridal', sig: false, tag: 'Bridal · Preview session', desc: 'Unhurried wedding-hair preview to refine placement, veil fit, and details before the big day.' },
-    { name: 'Shampoo Style', cat: 'bridal', sig: false, tag: 'Styling · Wash & finish', desc: 'Relaxing cleanse and conditioned style leaving hair light, glossy, and freshly shaped.' },
-    { name: 'Updo / Style', cat: 'bridal', sig: false, tag: 'Styling · Pinned & formal', desc: 'Classic chignon, textured half-up, or custom pinned look tailored to your occasion and outfit.' },
+    { name: 'Blowdry And Style', cat: 'bridal', sig: false, tag: 'Styling \u00b7 Signature finish', desc: 'Smooth, bouncy salon blowdry finished with volume, polish, or soft bends ready for the day.' },
+    { name: 'Shampoo Style', cat: 'bridal', sig: false, tag: 'Styling \u00b7 Wash & finish', desc: 'Relaxing cleanse and conditioned style leaving hair light, glossy, and freshly shaped.' },
+    { name: 'Updo / Style', cat: 'bridal', sig: false, tag: 'Styling \u00b7 Pinned & formal', desc: 'Classic chignon, textured half-up, or custom pinned look tailored to your occasion and outfit.' },
 
-    /* --- Additional Cuts & Beard --- */
-    { name: 'Beard Trim', cat: 'cuts', sig: false, tag: 'Grooming · Shape & line', desc: 'Crisp cheek and neck lines, balanced length graduation, and a clean, unhurried finish.' },
-    { name: 'Kids Cut', cat: 'cuts', sig: false, tag: 'Cuts · Gentle & neat', desc: 'Patient, clean haircut tailored for kids with comfortable styling and easy everyday upkeep.' },
-    { name: 'Men\'s Cut', cat: 'cuts', sig: false, tag: 'Cuts · Tailored shape', desc: 'Clean, structured cut refined around your growth pattern for effortless daily grooming.' },
-    { name: 'Men\u2019s Haircut', cat: 'cuts', sig: false, tag: 'Cuts · Full haircut', desc: 'Complete men\u2019s haircut with crisp detailing around the ears, neckline, and crown.' },
-    { name: 'Women\u2019s Cut', cat: 'cuts', sig: false, tag: 'Cuts · Shape & refresh', desc: 'Fresh trim or tailored restyle to remove split ends and bring back healthy movement.' },
+    /* --- Cuts & Beard --- */
+    { name: 'Women\u2019s Haircut', cat: 'cuts', sig: false, tag: 'Cuts \u00b7 Precision cut', desc: 'Customized shaping and movement cut to complement your face shape, texture, and daily styling routine.' },
+    { name: 'Beard Trim', cat: 'cuts', sig: false, tag: 'Grooming \u00b7 Shape & line', desc: 'Crisp cheek and neck lines, balanced length graduation, and a clean, unhurried finish.' },
+    { name: 'Kids Cut', cat: 'cuts', sig: false, tag: 'Cuts \u00b7 Gentle & neat', desc: 'Patient, clean haircut tailored for kids with comfortable styling and easy everyday upkeep.' },
+    { name: 'Men\'s Cut', cat: 'cuts', sig: false, tag: 'Cuts \u00b7 Tailored shape', desc: 'Clean, structured cut refined around your growth pattern for effortless daily grooming.' },
+    { name: 'Men\u2019s Haircut', cat: 'cuts', sig: false, tag: 'Cuts \u00b7 Full haircut', desc: 'Complete men\u2019s haircut with crisp detailing around the ears, neckline, and crown.' },
+    { name: 'Women\u2019s Cut', cat: 'cuts', sig: false, tag: 'Cuts \u00b7 Shape & refresh', desc: 'Fresh trim or tailored restyle to remove split ends and bring back healthy movement.' },
 
     /* --- Makeup & Treatments --- */
-    { name: 'Makeup Application', cat: 'makeup', sig: false, tag: 'Makeup · Full glam or soft', desc: 'Custom camera-ready makeup application balanced for skin tone, wear time, and event lighting.' },
-    { name: 'Makeup Tutorial', cat: 'makeup', sig: false, tag: 'Makeup · One-on-one lesson', desc: 'Personalized hands-on lesson covering everyday techniques, brushes, and shade placement.' },
-    { name: 'Olaplex Moisture Mask', cat: 'makeup', sig: false, tag: 'Treatment · Bond & hydration', desc: 'Intensive Olaplex bond-supporting moisture infusion restoring softness, shine, and elasticity.' },
-    { name: 'Moisture Mask Treatment', cat: 'makeup', sig: false, tag: 'Treatment · Deep conditioning', desc: 'Rich restorative hydration treatment soothing dry, lightened, or heat-styled strands.' }
+    { name: 'Makeup Application', cat: 'makeup', sig: false, tag: 'Makeup \u00b7 Full glam or soft', desc: 'Custom camera-ready makeup application balanced for skin tone, wear time, and event lighting.' },
+    { name: 'Makeup Tutorial', cat: 'makeup', sig: false, tag: 'Makeup \u00b7 One-on-one lesson', desc: 'Personalized hands-on lesson covering everyday techniques, brushes, and shade placement.' },
+    { name: 'Olaplex Moisture Mask', cat: 'makeup', sig: false, tag: 'Treatment \u00b7 Bond & hydration', desc: 'Intensive Olaplex bond-supporting moisture infusion restoring softness, shine, and elasticity.' },
+    { name: 'Moisture Mask Treatment', cat: 'makeup', sig: false, tag: 'Treatment \u00b7 Deep conditioning', desc: 'Rich restorative hydration treatment soothing dry, lightened, or heat-styled strands.' }
   ];
 
   /* Resilient image fallback */
@@ -447,15 +447,19 @@
 
     var selectLevel = function(lv){
       var info = LEVELS[lv] || LEVELS[5];
+      var colorLabel = 'Level ' + pad2(lv) + ' \u00b7 ' + info.name;
       swatches.forEach(function(btn){
         var on = +btn.getAttribute('data-level') === lv;
         btn.classList.toggle('is-active', on);
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      if (codeEl) codeEl.textContent = 'Level ' + pad2(lv) + ' \u00b7 ' + info.name;
+      if (codeEl) codeEl.textContent = colorLabel;
       if (recEl) recEl.textContent = info.rec;
-      if (bookEl) bookEl.setAttribute('data-service', info.svc);
-      if (bookLbl) bookLbl.textContent = 'Request ' + info.svc;
+      if (bookEl) {
+        bookEl.setAttribute('data-service', info.svc);
+        bookEl.setAttribute('data-color', colorLabel);
+      }
+      if (bookLbl) bookLbl.textContent = 'Request ' + info.svc + ' (Level ' + pad2(lv) + ')';
     };
 
     swatches.forEach(function(btn){
@@ -550,13 +554,62 @@
     var svcListEl = $('#bk-svc-list');
     var svcSelectedEl = $('#bk-svc-selected');
     var svcCatBtns = $$('[data-bk-cat]', dlg);
+    var colorInputEl = $('#bk-color');
+    var colorCustomEl = $('#bk-color-custom');
+    var colorSelectedEl = $('#bk-color-selected');
+    var colorBtns = $$('[data-bk-color]', dlg);
     var dateEl = $('#bk-date'), timeEl = $('#bk-time');
     var nameEl = $('#bk-name'), phoneEl = $('#bk-phone'), notesEl = $('#bk-notes');
     var submitBtn = $('#bk-submit'), feedbackBox = $('#bk-feedback'), statusLabel = $('#bk-status-label'), noteEl = $('#bk-note');
     var lastFocus = null;
+    var lastPhoneVal = '';
     var pickerCat = 'all';
     var sched = { 2: [600, 1110], 3: [600, 1110], 4: [600, 1200], 5: [600, 1080], 6: [600, 1020] };
     var dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+    var formatUSPhone = function(raw){
+      var d = String(raw || '').replace(/\D/g, '');
+      if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+      d = d.slice(0, 10);
+      if (!d) return '';
+      if (d.length <= 3) return '(' + d;
+      if (d.length <= 6) return '(' + d.slice(0, 3) + ') ' + d.slice(3);
+      return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+    };
+
+    var setSelectedColor = function(val, fromCustom){
+      var clean = String(val || '').trim();
+      if (colorInputEl) colorInputEl.value = clean;
+      if (colorSelectedEl) colorSelectedEl.textContent = clean || 'No specific shade';
+      var matchedPreset = false;
+      colorBtns.forEach(function(btn){
+        var btnVal = btn.getAttribute('data-bk-color') || '';
+        var on = !!clean && btnVal === clean;
+        if (on) matchedPreset = true;
+        if (btn.classList.contains('bk-swatch')) {
+          btn.classList.toggle('is-active', on);
+        } else {
+          btn.classList.toggle('is-on', on);
+        }
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (!fromCustom && colorCustomEl) {
+        colorCustomEl.value = matchedPreset ? '' : clean;
+      }
+    };
+
+    colorBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var next = btn.getAttribute('data-bk-color') || '';
+        var current = colorInputEl ? colorInputEl.value : '';
+        setSelectedColor(next && current === next ? '' : next, false);
+      });
+    });
+    if (colorCustomEl) {
+      colorCustomEl.addEventListener('input', function(){
+        setSelectedColor(colorCustomEl.value, true);
+      });
+    }
 
     var errorEl = function(field){ return $('#' + field.id + '-err'); };
     var clearError = function(field){
@@ -677,16 +730,23 @@
       else { dlg.removeAttribute('open'); dlg.classList.remove('bk-fallback'); }
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
-    var open = function(trigger, presetService){
+    var open = function(trigger, presetService, presetColor){
       lastFocus = trigger || document.activeElement;
-      if (presetService) {
+      if (presetService || presetColor) {
         step2.hidden = true;
         step1.hidden = false;
-        pickerCat = 'all';
-        svcCatBtns.forEach(function(x){ x.classList.toggle('is-on', x.getAttribute('data-bk-cat') === 'all'); });
-        if (svcSearchEl) svcSearchEl.value = '';
-        setSelectedService(presetService);
-        renderPicker(true);
+        if (presetService) {
+          pickerCat = 'all';
+          svcCatBtns.forEach(function(x){ x.classList.toggle('is-on', x.getAttribute('data-bk-cat') === 'all'); });
+          if (svcSearchEl) svcSearchEl.value = '';
+          setSelectedService(presetService);
+          renderPicker(true);
+        } else {
+          renderPicker(false);
+        }
+        if (presetColor) {
+          setSelectedColor(presetColor, false);
+        }
       } else {
         renderPicker(false);
       }
@@ -705,13 +765,13 @@
     $$('[data-bk-close]').forEach(function(b){ b.addEventListener('click', close); });
     dlg.addEventListener('close', function(){ if (lastFocus && lastFocus.focus) lastFocus.focus(); });
 
-    /* Delegated listener so dynamically rendered menu rows always open booking cleanly */
+    /* Delegated listener so dynamically rendered menu rows and Color Ritual CTAs always pre-fill cleanly */
     document.addEventListener('click', function(e){
       var trigger = e.target.closest('[data-book]');
       if (!trigger) return;
       e.preventDefault();
       setMenu(false);
-      open(trigger, trigger.getAttribute('data-service') || '');
+      open(trigger, trigger.getAttribute('data-service') || '', trigger.getAttribute('data-color') || '');
     });
 
     var fmt = function(m){
@@ -760,8 +820,15 @@
       }
       if (!timeEl.value) { setError(timeEl, 'Pick a preferred time.'); problems.push(timeEl); }
       if (nameEl.value.trim().length < 2) { setError(nameEl, 'Enter your name.'); problems.push(nameEl); }
-      var digits = phoneEl.value.replace(/[^\d]/g, '');
-      if (digits.length < 10) { setError(phoneEl, 'Enter a phone number with at least 10 digits.'); problems.push(phoneEl); }
+      var rawDigits = phoneEl.value.replace(/\D/g, '');
+      if (rawDigits.length === 11 && rawDigits.charAt(0) === '1') rawDigits = rawDigits.slice(1);
+      if (rawDigits.length !== 10 || /^(\d)\1{9}$/.test(rawDigits)) {
+        setError(phoneEl, 'Enter a valid 10-digit US phone number, e.g. (817) 555-0123.');
+        problems.push(phoneEl);
+      } else {
+        phoneEl.value = formatUSPhone(rawDigits);
+        lastPhoneVal = phoneEl.value;
+      }
 
       if (problems.length) {
         alertBox.hidden = false;
@@ -821,17 +888,25 @@
     var saveRequest = function(payload){
       return postBooking(payload).then(function(r){
         if (r.ok) return;
-        /* Graceful fallback if DB hasn't added the optional notes column yet */
-        if (payload.notes && r.status === 400) {
-          var slim = {
+        /* Graceful fallback if DB hasn't added hair_color or notes columns yet */
+        if (r.status === 400 && (payload.hair_color || payload.notes)) {
+          var withoutColor = {
             service: payload.service,
             preferred_date: payload.preferred_date,
             preferred_time: payload.preferred_time,
             customer_name: payload.customer_name,
             phone: payload.phone
           };
-          return postBooking(slim).then(function(r2){
-            if (!r2.ok) throw new Error('HTTP ' + r2.status);
+          if (payload.notes) withoutColor.notes = payload.notes;
+          return postBooking(withoutColor).then(function(r2){
+            if (r2.ok) return;
+            if (r2.status === 400 && withoutColor.notes) {
+              delete withoutColor.notes;
+              return postBooking(withoutColor).then(function(r3){
+                if (!r3.ok) throw new Error('HTTP ' + r3.status);
+              });
+            }
+            throw new Error('HTTP ' + r2.status);
           });
         }
         throw new Error('HTTP ' + r.status);
@@ -842,10 +917,17 @@
       e.preventDefault();
       if (!validate()) return;
       var timeText = fmt(+timeEl.value);
-      var name = nameEl.value.trim(), phone = phoneEl.value.trim();
+      var name = nameEl.value.trim();
+      var phone = formatUSPhone(phoneEl.value);
+      var hairColor = colorInputEl ? colorInputEl.value.trim() : '';
       var notes = notesEl ? notesEl.value.trim() : '';
 
       $('#bk-s-service').textContent = serviceEl.value;
+      var colorRow = $('#bk-s-color-row');
+      if (colorRow) {
+        colorRow.hidden = !hairColor;
+        $('#bk-s-color').textContent = hairColor;
+      }
       $('#bk-s-date').textContent = longDate(dateEl.value);
       $('#bk-s-time').textContent = timeText;
       $('#bk-s-name').textContent = name;
@@ -857,6 +939,7 @@
       }
 
       var msg = 'Booking request for Beauty Bar: ' + serviceEl.value +
+        (hairColor ? ' (' + hairColor + ')' : '') +
         ' on ' + longDate(dateEl.value) + ' at ' + timeText +
         '. Name: ' + name + '. Phone: ' + phone +
         (notes ? '. Notes: ' + notes : '');
@@ -872,6 +955,7 @@
         customer_name: name,
         phone: phone
       };
+      if (hairColor) payload.hair_color = hairColor;
       if (notes) payload.notes = notes;
 
       saveRequest(payload).then(function(){
@@ -890,7 +974,25 @@
       if (svcSearchEl) svcSearchEl.focus();
     });
 
-    [timeEl, nameEl, phoneEl].forEach(function(f){
+    phoneEl.addEventListener('input', function(e){
+      var prevDigits = lastPhoneVal.replace(/\D/g, '');
+      var curRaw = phoneEl.value;
+      var curDigits = curRaw.replace(/\D/g, '');
+      if (e && e.inputType === 'deleteContentBackward' && curDigits === prevDigits && curRaw.length < lastPhoneVal.length && curDigits.length > 0) {
+        curDigits = curDigits.slice(0, -1);
+      }
+      var formatted = formatUSPhone(curDigits);
+      phoneEl.value = formatted;
+      lastPhoneVal = formatted;
+      clearError(phoneEl);
+    });
+    phoneEl.addEventListener('blur', function(){
+      var formatted = formatUSPhone(phoneEl.value);
+      phoneEl.value = formatted;
+      lastPhoneVal = formatted;
+    });
+
+    [timeEl, nameEl].forEach(function(f){
       f.addEventListener('input', function(){ clearError(f); });
     });
     fillTimes();
@@ -901,9 +1003,33 @@
      + Interactive Before/After Slider Lightbox)
      -------------------------------------------------------------------------- */
   (function(){
-    if (!SB_ON) return;
     var section = $('#work'), grid = $('#work-grid'), modal = $('#work-modal');
     if (!section || !grid || !modal) return;
+
+    var STARTER_WORKS = [
+      {
+        id: 'starter-1',
+        title: 'Lived-In Dimensional Balayage',
+        category: 'Partial Balayage',
+        description: 'Soft, hand-painted ribbons melted seamlessly from a natural brunette base into creamy blonde ends inside Suite #400.',
+        project_images: [
+          { id: 's1-1', storage_path: '/assets/aistudio/IMG_0264_277c6878.jpeg', caption: 'Finished dimensional balayage & glossy waves in Beauty Bar Suite #400', role: 'gallery', sort_order: 0 },
+          { id: 's1-2', storage_path: '/assets/aistudio/IMG_0270_94bd876f.jpeg', caption: 'Seamless brunette-to-blonde blend from the back', role: 'gallery', sort_order: 1 },
+          { id: 's1-3', storage_path: '/assets/aistudio/IMG_0269_fe3ac2d3.jpeg', caption: 'Sunlit face-framing ribbons and soft ends', role: 'gallery', sort_order: 2 },
+          { id: 's1-4', storage_path: '/assets/aistudio/IMG_0268_780f56ef.jpeg', caption: 'Rich tonal contrast sculpted in soft waves', role: 'gallery', sort_order: 3 }
+        ]
+      },
+      {
+        id: 'starter-2',
+        title: 'Cool Ash Babylights & Shadow Root',
+        category: 'Full Babylight',
+        description: 'Ultra-fine neutral ash babylights with soft depth at the root for effortless movement and cool shine.',
+        project_images: [
+          { id: 's2-1', storage_path: '/assets/aistudio/IMG_0267_6bd66347.jpeg', caption: 'Cool dimensional ash waves finished in-studio', role: 'gallery', sort_order: 0 },
+          { id: 's2-2', storage_path: '/assets/aistudio/IMG_0266_fd20372a.jpeg', caption: 'Seamless shadow root melting into neutral blonde movement', role: 'gallery', sort_order: 1 }
+        ]
+      }
+    ];
 
     var catEl = $('#wkm-cat'), titleEl = $('#wkm-title'), descEl = $('#wkm-desc');
     var imgEl = $('#wkm-img'), capEl = $('#wkm-caption'), figureEl = $('#wkm-figure');
@@ -918,7 +1044,9 @@
     var project = null, shots = [], at = 0, lastTrigger = null;
 
     var photoURL = function(path){
-      return SB_URL + '/storage/v1/object/public/work-photos/' + String(path || '').split('/').map(encodeURIComponent).join('/');
+      var raw = String(path || '');
+      if (/^(https?:\/\/|\/)/i.test(raw)) return raw;
+      return SB_URL + '/storage/v1/object/public/work-photos/' + raw.split('/').map(encodeURIComponent).join('/');
     };
     var byOrder = function(a, b){ return (a.sort_order || 0) - (b.sort_order || 0); };
     var slideLabel = function(n){ return n + (n === 1 ? ' photo' : ' slides'); };
@@ -1225,27 +1353,12 @@
       });
     }
 
-    var fetchWorks = function(includeCategory){
-      var cols = includeCategory
-        ? 'id,title,category,description,project_images(id,storage_path,caption,role,sort_order)'
-        : 'id,title,description,project_images(id,storage_path,caption,role,sort_order)';
-      return fetch(SB_URL + '/rest/v1/projects?select=' + cols + '&published=eq.true&order=sort_order.asc,created_at.desc', {
-        headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
-      });
-    };
-
-    fetchWorks(true).then(function(r){
-      if (r.status === 400) return fetchWorks(false);
-      return r;
-    }).then(function(r){
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function(data){
-      var list = (Array.isArray(data) ? data : []).filter(function(p){
-        return p.project_images && p.project_images.length;
-      });
-      if (!list.length) return;
+    var playIO = null;
+    var renderWorksList = function(list){
+      if (!list || !list.length) return;
+      if (playIO) { playIO.disconnect(); playIO = null; }
       grid.textContent = '';
+      grid.classList.toggle('has-3-plus', list.length >= 3);
       var cards = list.map(function(p, i){
         var c = buildWorkCard(p, i);
         grid.appendChild(c);
@@ -1256,7 +1369,7 @@
 
       /* Auto-advance multi-slide cards gently while visible in viewport */
       if (!reduce && 'IntersectionObserver' in window) {
-        var playIO = new IntersectionObserver(function(entries){
+        playIO = new IntersectionObserver(function(entries){
           entries.forEach(function(en){
             var c = en.target;
             if (en.isIntersecting) {
@@ -1270,7 +1383,34 @@
         }, { threshold: 0.35 });
         cards.forEach(function(c){ playIO.observe(c); });
       }
-    }).catch(function(){});
+    };
+
+    /* Show starter Balayage works immediately; seamlessly swap in Supabase portfolio when present */
+    renderWorksList(STARTER_WORKS);
+
+    if (SB_ON) {
+      var fetchWorks = function(includeCategory){
+        var cols = includeCategory
+          ? 'id,title,category,description,project_images(id,storage_path,caption,role,sort_order)'
+          : 'id,title,description,project_images(id,storage_path,caption,role,sort_order)';
+        return fetch(SB_URL + '/rest/v1/projects?select=' + cols + '&published=eq.true&order=sort_order.asc,created_at.desc', {
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+        });
+      };
+
+      fetchWorks(true).then(function(r){
+        if (r.status === 400) return fetchWorks(false);
+        return r;
+      }).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function(data){
+        var list = (Array.isArray(data) ? data : []).filter(function(p){
+          return p.project_images && p.project_images.length;
+        });
+        if (list.length) renderWorksList(list);
+      }).catch(function(){});
+    }
   })();
 
   /* --------------------------------------------------------------------------

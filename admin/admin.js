@@ -148,13 +148,19 @@
     if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
     return d;
   };
+  var fmtUSPhone = function(phone){
+    var d = digits(phone);
+    if (d.length === 10) return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+    return String(phone || '—');
+  };
   var telHref = function(phone){
     var d = digits(phone);
     return 'tel:' + (d.length === 10 ? '+1' + d : d);
   };
   var smsHref = function(row){
     var d = digits(row.phone);
-    var msg = 'Beauty Bar: about your ' + (row.service || 'appointment') + ' request on ' + fmtDate(row.preferred_date) + ' at ' + (row.preferred_time || '') + '.';
+    var color = row.hair_color ? ' (' + row.hair_color + ')' : '';
+    var msg = 'Beauty Bar: about your ' + (row.service || 'appointment') + color + ' request on ' + fmtDate(row.preferred_date) + ' at ' + (row.preferred_time || '') + '.';
     return 'sms:' + (d.length === 10 ? '+1' + d : d) + '?body=' + encodeURIComponent(msg);
   };
 
@@ -235,12 +241,14 @@
 
     var body = node('dl', 'booking-body');
     body.appendChild(kv('Service', node('span', '', row.service || '—')));
+    if (row.hair_color) body.appendChild(kv('Color / Shade', node('span', '', row.hair_color)));
     body.appendChild(kv('Name', node('span', '', row.customer_name || '—')));
     var tel = document.createElement('a');
     tel.href = telHref(row.phone);
-    tel.textContent = row.phone || '—';
+    tel.textContent = fmtUSPhone(row.phone);
     body.appendChild(kv('Phone', tel));
     body.appendChild(kv('Requested', node('span', '', fmtCreated(row.created_at))));
+    if (row.notes) body.appendChild(kv('Client Notes', node('span', '', row.notes)));
 
     var actions = node('div', 'booking-actions');
     actions.appendChild(statusSelect(row));
