@@ -69,7 +69,7 @@
     if (showLink) {
       okEl.appendChild(document.createTextNode(' '));
       var a = document.createElement('a');
-      a.href = '../index.html#works-anchor';
+      a.href = '/#works-anchor';
       a.textContent = 'View live on website \u2192';
       okEl.appendChild(a);
     }

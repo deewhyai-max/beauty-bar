@@ -10,12 +10,14 @@ const ROOT = __dirname;
 
 app.disable('x-powered-by');
 
-// Block direct HTTP access to server/project metadata and SQL schema files
+// Block direct HTTP access to server/project metadata, build scripts, and SQL schema files
 const BLOCKED = new Set([
   '/server.js',
   '/package.json',
   '/package-lock.json',
+  '/bun.lock',
   '/metadata.json',
+  '/vercel.json',
   '/.gitignore',
   '/.env',
   '/.env.example',
@@ -33,9 +35,40 @@ app.use((req, res, next) => {
     BLOCKED.has(lower) ||
     lower.startsWith('/node_modules') ||
     lower.startsWith('/supabase') ||
+    lower.startsWith('/scripts') ||
+    lower.startsWith('/dist') ||
     /\/\./.test(lower)
   ) {
     return res.status(404).send('Not found');
+  }
+  next();
+});
+
+// Mirror vercel.json canonical redirects & section shortcuts locally
+const PERMANENT_REDIRECTS = new Map([
+  ['/index.html', '/'],
+  ['/admin', '/admin/'],
+  ['/admin/index.html', '/admin/'],
+  ['/studio', '/admin/'],
+]);
+
+const SECTION_REDIRECTS = new Map([
+  ['/book', '/#book'],
+  ['/booking', '/#book'],
+  ['/services', '/#services'],
+  ['/works', '/#works-anchor'],
+  ['/about', '/#approach'],
+  ['/visit', '/#visit'],
+  ['/faq', '/#faq'],
+]);
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  if (PERMANENT_REDIRECTS.has(req.path)) {
+    return res.redirect(308, PERMANENT_REDIRECTS.get(req.path));
+  }
+  if (SECTION_REDIRECTS.has(req.path)) {
+    return res.redirect(307, SECTION_REDIRECTS.get(req.path));
   }
   next();
 });
@@ -70,6 +103,20 @@ app.use(
     redirect: true,
   })
 );
+
+// Non-file routes under /admin/ render the admin studio page (matches vercel.json rewrite)
+app.get(/^\/admin\/(?!.*\.[a-zA-Z0-9]+$).*/, (req, res) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(ROOT, 'admin', 'index.html'));
+});
+
+// Branded 404 fallback matching Vercel's static 404.html behavior
+app.use((req, res) => {
+  if (req.accepts('html')) {
+    return res.status(404).sendFile(path.join(ROOT, '404.html'));
+  }
+  res.status(404).send('Not found');
+});
 
 app.listen(PORT, HOST, () => {
   console.log(`Beauty Bar listening on http://${HOST}:${PORT}`);

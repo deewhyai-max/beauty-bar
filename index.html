@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/styles.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');</script>
 <script type="application/ld+json">
 {
@@ -113,7 +113,7 @@
 <main id="main">
 <div id="top"></div>
 
-<!-- 1. Luminous Asymmetric Editorial Hero featuring Haley Russell's REAL portrait -->
+<!-- 1. Luminous Asymmetric Editorial Hero showcasing the sunlit private suite -->
 <section class="hero" id="hero" aria-label="Introduction">
   <div class="hero-aura" aria-hidden="true"></div>
   <div class="wrap hero-grid">
@@ -170,19 +170,19 @@
       <figure class="hero-portrait-frame">
         <div class="hero-portrait-mask media-fallback">
           <img
-            src="/assets/aistudio/IMG_0143_fc1fe289.jpeg"
-            width="960"
-            height="958"
-            alt="Haley Russell, founder and lead stylist of Beauty Bar in Colleyville, Texas, smiling in a dusty-rose blazer"
+            src="/assets/studio-chair.jpg"
+            width="1200"
+            height="896"
+            alt="Sunlit private styling chair, travertine console, and arched brass mirror inside Beauty Bar Suite 400 in Colleyville, Texas"
             fetchpriority="high"
             decoding="async"
             referrerpolicy="no-referrer"
-            data-parallax="0.16"
+            data-parallax="0.14"
           >
         </div>
         <figcaption class="portrait-caption">
-          <span class="pc-name">Haley Russell</span>
-          <span class="pc-role">Founder &middot; Color &amp; Bridal Specialist</span>
+          <span class="pc-name">The Private Suite</span>
+          <span class="pc-role">Suite #400 &middot; Colleyville Blvd</span>
         </figcaption>
       </figure>
     </div>
@@ -394,7 +394,7 @@
           <a class="slide-card" href="#book" data-book data-service="Full Babylight">
             <div class="slide-media media-fallback" data-curtain>
               <img
-                src="assets/studio-craft.jpg"
+                src="/assets/studio-craft.jpg"
                 width="1200"
                 height="896"
                 alt="Ceramic color bowl, tint brush, and brass clips prepared for custom blonding and dimensional color"
@@ -443,24 +443,25 @@
 
       <div class="eg-col eg-col-offset" data-col-parallax="0.05">
         <article class="eg-card" data-card-reveal>
-          <a class="slide-card" href="#visit">
-            <div class="slide-media media-fallback" data-curtain>
-              <img
-                src="assets/studio-chair.jpg"
-                width="1200"
-                height="896"
-                alt="Sunlit styling chair and arched brass mirror inside Beauty Bar on Colleyville Blvd"
-                loading="lazy"
-                decoding="async"
-                referrerpolicy="no-referrer"
-              >
+          <a class="slide-card" href="#book" data-book data-service="Bridal Updo">
+            <div class="slide-media slide-specimen specimen-bordeaux" aria-hidden="true">
+              <div class="spec-inner">
+                <span class="spec-label">Weddings &amp; Occasions</span>
+                <ul class="spec-list">
+                  <li><span>Bridal Trial</span><i>Consultation &amp; preview</i></li>
+                  <li><span>Bridal Updo</span><i>Ceremony styling</i></li>
+                  <li><span>Event Styling</span><i>Soft waves &amp; pins</i></li>
+                  <li><span>Makeup Application</span><i>Camera-ready finish</i></li>
+                </ul>
+                <p class="spec-quote"><em>Lasting elegance</em><br>Calm, polished styling designed to hold from vows to last dance.</p>
+              </div>
             </div>
             <div class="slide-foot">
               <div>
-                <p class="slide-meta">02 &middot; 4709 Colleyville Blvd #400</p>
-                <h3 class="slide-title">The Private Suite</h3>
+                <p class="slide-meta">02 &middot; Wedding &amp; formal specialist</p>
+                <h3 class="slide-title">Bridal Hair &amp; Makeup</h3>
               </div>
-              <span class="elink-inline">Hours &rarr;</span>
+              <span class="elink-inline">Book &rarr;</span>
             </div>
           </a>
         </article>
@@ -497,17 +498,23 @@
 <!-- 5. Asymmetric Editorial Split: Meet Haley & Philosophy -->
 <section class="band split-band" id="approach" aria-labelledby="approach-heading">
   <div class="wrap editorial-split">
-    <figure class="split-figure media-fallback" data-curtain>
-      <img
-        src="/assets/aistudio/IMG_0143_fc1fe289.jpeg"
-        width="960"
-        height="958"
-        alt="Haley Russell, owner of Beauty Bar Salon in Colleyville, TX"
-        loading="lazy"
-        decoding="async"
-        referrerpolicy="no-referrer"
-        data-parallax="0.12"
-      >
+    <figure class="owner-portrait-frame" data-reveal>
+      <div class="split-figure media-fallback" data-curtain>
+        <img
+          src="/assets/aistudio/IMG_0143_fc1fe289.jpeg"
+          width="960"
+          height="958"
+          alt="Haley Russell, founder and lead stylist of Beauty Bar in Colleyville, Texas, smiling in a dusty-rose blazer"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          data-parallax="0.12"
+        >
+      </div>
+      <figcaption class="portrait-caption">
+        <span class="pc-name">Haley Russell</span>
+        <span class="pc-role">Founder &middot; Color &amp; Bridal Specialist</span>
+      </figcaption>
     </figure>
 
     <div class="split-copy" data-stagger>
@@ -786,7 +793,7 @@
           <span aria-hidden="true">&middot;</span>
           <button type="button" class="text-link-btn" data-legal="terms">Terms of Service</button>
           <span aria-hidden="true">&middot;</span>
-          <a href="admin/">Studio Sign In</a>
+          <a href="/admin/">Studio Sign In</a>
         </div>
         <p class="footer-copy">&copy; <span id="yr">2026</span> Beauty Bar by Haley Russell &middot; All rights reserved.</p>
       </div>
@@ -982,7 +989,7 @@
   </div>
 </dialog>
 
-<script src="site-config.js"></script>
-<script src="app.js"></script>
+<script src="/site-config.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>
